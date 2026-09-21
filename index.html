@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talim — Learn From Your Own Material</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --accent: #5C8A6A;
+    --accent-dark: #2E5039;
+    --cta-bg: #3F6B4C;
+    --bg: #FAFBF7;
+    --bg-alt: #F2F8F1;
+    --bg-alt-2: #E7F2E6;
+    --card-border: #E7EEE8;
+    --text: #223226;
+    --text-muted: #5B6B5E;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: 'Karla', sans-serif; color: var(--text); background: var(--bg); }
+  a { color: var(--cta-bg); text-decoration: none; }
+  a:hover { color: var(--accent-dark); }
+  button { font-family: inherit; cursor: pointer; border: none; }
+  h1, h2, h3 { margin: 0; }
+  @keyframes talim-pulse {
+    0%, 100% { transform: scaleY(0.45); }
+    50% { transform: scaleY(1); }
+  }
+  @keyframes talim-dot {
+    0%, 100% { opacity: 0.35; }
+    50% { opacity: 1; }
+  }
+  @keyframes talim-ring {
+    0% { transform: scale(0.85); opacity: 0.45; }
+    100% { transform: scale(1.5); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:20px clamp(24px,6vw,64px);border-bottom:1px solid var(--card-border);">
+  <div style="display:flex;align-items:center;gap:12px;">
+    <div style="width:36px;height:36px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center;gap:3px;flex-shrink:0;">
+      <span style="display:block;width:3px;height:10px;background:#fff;border-radius:2px;"></span>
+      <span style="display:block;width:3px;height:16px;background:#fff;border-radius:2px;"></span>
+      <span style="display:block;width:3px;height:8px;background:#fff;border-radius:2px;"></span>
+    </div>
+    <span style="font-family:'Sora',sans-serif;font-weight:700;font-size:20px;color:var(--text);">Talim</span>
+  </div>
+  <nav style="display:flex;align-items:center;gap:32px;flex-wrap:wrap;">
+    <a href="#features" style="font-family:'Karla',sans-serif;font-weight:600;font-size:15px;color:var(--text);">Features</a>
+    <a href="#how-it-works" style="font-family:'Karla',sans-serif;font-weight:600;font-size:15px;color:var(--text);">How it works</a>
+  </nav>
+  <button style="background:var(--accent);color:#fff;font-family:'Sora',sans-serif;font-weight:600;font-size:15px;padding:13px 24px;border-radius:10px;">Upload a PDF</button>
+</header>
+
+<!-- HERO -->
+<section style="padding:88px clamp(24px,6vw,64px) 96px;">
+  <div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:56px;">
+
+    <div style="flex:1 1 420px;">
+      <div style="display:inline-flex;align-items:center;gap:8px;background:var(--bg-alt-2);color:var(--accent);padding:7px 16px;border-radius:999px;font-family:'Karla',sans-serif;font-size:13px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+        AI-powered oral learning
+      </div>
+      <h1 style="font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(36px,5vw,56px);line-height:1.08;color:var(--text);margin:20px 0 0;">Don&rsquo;t just read it. Say it out loud.</h1>
+      <p style="font-family:'Karla',sans-serif;font-size:18px;line-height:1.6;color:var(--text-muted);max-width:480px;margin:20px 0 0;">Upload any PDF &mdash; a textbook chapter, your lecture notes, a research paper &mdash; and Talim turns it into a question bank pulled straight from its pages. You speak the answer first, in your own words; Talim listens and tells you what stuck and what didn&rsquo;t.</p>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:24px;margin-top:32px;">
+        <button style="background:var(--accent);color:#fff;font-family:'Sora',sans-serif;font-weight:600;font-size:16px;padding:14px 28px;border-radius:12px;">Upload your first PDF</button>
+        <a href="#how-it-works" style="display:inline-flex;align-items:center;gap:6px;font-family:'Sora',sans-serif;font-weight:600;font-size:16px;color:var(--text);">
+          See how it works
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </a>
+      </div>
+    </div>
+
+    <div style="flex:1 1 380px;display:flex;justify-content:center;">
+      <div style="position:relative;width:100%;max-width:440px;aspect-ratio:1/1;">
+        <div style="position:absolute;top:6%;left:4%;width:60%;height:60%;border-radius:50%;background:#DCEBDD;opacity:0.9;"></div>
+        <div style="position:absolute;bottom:8%;right:6%;width:46%;height:46%;border-radius:50%;background:#CFE6D2;opacity:0.7;"></div>
+        <div style="position:absolute;top:14%;right:10%;width:22%;height:22%;border-radius:50%;background:var(--accent);opacity:0.18;"></div>
+
+        <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:300px;background:#FFFFFF;border-radius:20px;padding:24px;box-shadow:0 24px 48px -20px rgba(34,50,38,0.28);">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="width:36px;height:36px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+            </div>
+            <div>
+              <div style="font-family:'Sora',sans-serif;font-weight:600;font-size:14px;color:var(--text);">cell-biology-ch3.pdf</div>
+              <div style="font-family:'Karla',sans-serif;font-size:12px;color:var(--text-muted);">12 questions generated</div>
+            </div>
+            <span style="margin-left:auto;width:8px;height:8px;border-radius:50%;background:var(--accent);animation:talim-dot 1.6s ease-in-out infinite;"></span>
+          </div>
+
+          <div style="border-top:1px solid var(--card-border);margin:20px 0;"></div>
+
+          <div style="font-family:'Karla',sans-serif;font-size:12px;font-weight:700;color:var(--accent);letter-spacing:0.04em;text-transform:uppercase;">Question 7 of 12</div>
+          <p style="font-family:'Karla',sans-serif;font-size:14px;font-weight:600;line-height:1.5;color:var(--text);margin:8px 0 0;">What is the primary role of mitochondria in a cell?</p>
+
+          <div style="display:flex;align-items:center;gap:10px;border:1px solid var(--card-border);border-radius:10px;padding:10px 12px;margin-top:14px;">
+            <div style="position:relative;width:28px;height:28px;flex-shrink:0;display:flex;align-items:center;justify-content:center;">
+              <span style="position:absolute;width:28px;height:28px;border-radius:50%;background:var(--accent);opacity:0.3;animation:talim-ring 1.6s ease-out infinite;"></span>
+              <div style="position:relative;width:26px;height:26px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+              </div>
+            </div>
+            <div style="display:flex;align-items:flex-end;gap:3px;height:20px;">
+              <span style="display:block;width:3px;height:8px;background:var(--accent);border-radius:2px;transform-origin:bottom;animation:talim-pulse 1s ease-in-out infinite;animation-delay:0s;"></span>
+              <span style="display:block;width:3px;height:16px;background:var(--accent);border-radius:2px;transform-origin:bottom;animation:talim-pulse 1s ease-in-out infinite;animation-delay:0.1s;"></span>
+              <span style="display:block;width:3px;height:20px;background:var(--accent);border-radius:2px;transform-origin:bottom;animation:talim-pulse 1s ease-in-out infinite;animation-delay:0.2s;"></span>
+              <span style="display:block;width:3px;height:12px;background:var(--accent);border-radius:2px;transform-origin:bottom;animation:talim-pulse 1s ease-in-out infinite;animation-delay:0.3s;"></span>
+              <span style="display:block;width:3px;height:18px;background:var(--accent);border-radius:2px;transform-origin:bottom;animation:talim-pulse 1s ease-in-out infinite;animation-delay:0.4s;"></span>
+            </div>
+            <span style="font-family:'Karla',sans-serif;font-size:13px;color:var(--text-muted);margin-left:auto;">Listening&hellip;</span>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:10px;margin-top:16px;">
+            <div style="flex:1;height:6px;border-radius:3px;background:var(--card-border);overflow:hidden;">
+              <div style="width:58%;height:100%;background:var(--accent);border-radius:3px;"></div>
+            </div>
+            <span style="font-family:'Karla',sans-serif;font-size:12px;color:var(--text-muted);flex-shrink:0;">7/12 answered</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works" style="background:var(--bg-alt);padding:96px clamp(24px,6vw,64px);">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div style="max-width:640px;margin:0 auto;text-align:center;">
+      <div style="display:inline-block;color:var(--accent);font-family:'Karla',sans-serif;font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;">How it works</div>
+      <h2 style="font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(28px,4vw,40px);line-height:1.2;color:var(--text);margin:12px 0 0;">Three steps to fluent, confident speech</h2>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:64px;">
+
+      <div>
+        <div style="width:56px;height:56px;border-radius:50%;background:#FFFFFF;box-shadow:0 8px 20px -12px rgba(34,50,38,0.25);display:flex;align-items:center;justify-content:center;color:var(--accent);">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+        </div>
+        <div style="font-family:'Karla',sans-serif;font-size:13px;font-weight:700;color:var(--accent);letter-spacing:0.06em;text-transform:uppercase;margin-top:20px;">Step 1</div>
+        <h3 style="font-family:'Sora',sans-serif;font-weight:600;font-size:20px;color:var(--text);margin:8px 0 0;">Upload your material</h3>
+        <p style="font-family:'Karla',sans-serif;font-size:15px;line-height:1.6;color:var(--text-muted);margin:8px 0 0;">Add any PDF: a textbook chapter, your lecture notes, a research paper.</p>
+      </div>
+
+      <div>
+        <div style="width:56px;height:56px;border-radius:50%;background:#FFFFFF;box-shadow:0 8px 20px -12px rgba(34,50,38,0.25);display:flex;align-items:center;justify-content:center;color:var(--accent);">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        </div>
+        <div style="font-family:'Karla',sans-serif;font-size:13px;font-weight:700;color:var(--accent);letter-spacing:0.06em;text-transform:uppercase;margin-top:20px;">Step 2</div>
+        <h3 style="font-family:'Sora',sans-serif;font-weight:600;font-size:20px;color:var(--text);margin:8px 0 0;">Talim builds your question bank</h3>
+        <p style="font-family:'Karla',sans-serif;font-size:15px;line-height:1.6;color:var(--text-muted);margin:8px 0 0;">Talim reads the material and writes questions pulled directly from it &mdash; not generic trivia.</p>
+      </div>
+
+      <div>
+        <div style="width:56px;height:56px;border-radius:50%;background:#FFFFFF;box-shadow:0 8px 20px -12px rgba(34,50,38,0.25);display:flex;align-items:center;justify-content:center;color:var(--accent);">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+        </div>
+        <div style="font-family:'Karla',sans-serif;font-size:13px;font-weight:700;color:var(--accent);letter-spacing:0.06em;text-transform:uppercase;margin-top:20px;">Step 3</div>
+        <h3 style="font-family:'Sora',sans-serif;font-weight:600;font-size:20px;color:var(--text);margin:8px 0 0;">You answer, Talim checks</h3>
+        <p style="font-family:'Karla',sans-serif;font-size:15px;line-height:1.6;color:var(--text-muted);margin:8px 0 0;">Say your own answer out loud first. Talim listens and tells you what you got right, what you missed, and why.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" style="padding:96px clamp(24px,6vw,64px);">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div style="max-width:640px;margin:0 auto;text-align:center;">
+      <div style="display:inline-block;color:var(--accent);font-family:'Karla',sans-serif;font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;">Why Talim</div>
+      <h2 style="font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(28px,4vw,40px);line-height:1.2;color:var(--text);margin:12px 0 0;">Built for the way people actually learn</h2>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:56px;">
+
+      <div style="background:#FFFFFF;border:1px solid var(--card-border);border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:16px;">
+        <div style="width:48px;height:48px;border-radius:12px;background:var(--bg-alt-2);display:flex;align-items:center;justify-content:center;color:var(--accent);">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+        </div>
+        <h3 style="font-family:'Sora',sans-serif;font-weight:600;font-size:19px;color:var(--text);margin:0;">Built from your material</h3>
+        <p style="font-family:'Karla',sans-serif;font-size:15px;line-height:1.6;color:var(--text-muted);margin:0;">Every question comes from the pages you uploaded, so you&rsquo;re tested on what you&rsquo;re actually studying, not a generic curriculum.</p>
+      </div>
+
+      <div style="background:#FFFFFF;border:1px solid var(--card-border);border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:16px;">
+        <div style="width:48px;height:48px;border-radius:12px;background:var(--bg-alt-2);display:flex;align-items:center;justify-content:center;color:var(--accent);">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
+        </div>
+        <h3 style="font-family:'Sora',sans-serif;font-weight:600;font-size:19px;color:var(--text);margin:0;">Retrieval, not recognition</h3>
+        <p style="font-family:'Karla',sans-serif;font-size:15px;line-height:1.6;color:var(--text-muted);margin:0;">Talim makes you say the answer out loud, in your own words, before it ever shows you one. That effort is what makes it stick.</p>
+      </div>
+
+      <div style="background:#FFFFFF;border:1px solid var(--card-border);border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:16px;">
+        <div style="width:48px;height:48px;border-radius:12px;background:var(--bg-alt-2);display:flex;align-items:center;justify-content:center;color:var(--accent);">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+        </div>
+        <h3 style="font-family:'Sora',sans-serif;font-weight:600;font-size:19px;color:var(--text);margin:0;">Feedback that explains</h3>
+        <p style="font-family:'Karla',sans-serif;font-size:15px;line-height:1.6;color:var(--text-muted);margin:0;">A wrong answer comes with a reason, so every mistake still teaches you something.</p>
+      </div>
+
+      <div style="background:#FFFFFF;border:1px solid var(--card-border);border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:16px;">
+        <div style="width:48px;height:48px;border-radius:12px;background:var(--bg-alt-2);display:flex;align-items:center;justify-content:center;color:var(--accent);">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+        </div>
+        <h3 style="font-family:'Sora',sans-serif;font-weight:600;font-size:19px;color:var(--text);margin:0;">Spaced follow-up</h3>
+        <p style="font-family:'Karla',sans-serif;font-size:15px;line-height:1.6;color:var(--text-muted);margin:0;">Questions you struggled with come back around later, so review happens automatically instead of rereading the whole book.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HIGHLIGHT / PULL QUOTE -->
+<section style="background:var(--bg-alt-2);padding:96px clamp(24px,6vw,64px);text-align:center;">
+  <div style="max-width:760px;margin:0 auto;">
+    <div style="color:var(--accent);font-family:'Karla',sans-serif;font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;">Why this works</div>
+    <p style="font-family:'Sora',sans-serif;font-weight:600;font-size:clamp(24px,3.4vw,32px);line-height:1.4;color:var(--text);margin:20px 0 0;">&ldquo;Trying to recall an answer &mdash; even getting it wrong &mdash; builds stronger memory than reading the answer ever will.&rdquo;</p>
+    <p style="font-family:'Karla',sans-serif;font-size:16px;line-height:1.6;color:var(--text-muted);max-width:560px;margin:20px auto 0;">It&rsquo;s called the testing effect: the act of retrieving an answer strengthens learning far more than passively re-reading it. Talim is built around making you do that retrieving out loud, every time.</p>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="background:var(--cta-bg);padding:96px clamp(24px,6vw,64px);text-align:center;">
+  <div style="max-width:560px;margin:0 auto;">
+    <h2 style="font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(28px,4vw,40px);line-height:1.2;color:#FFFFFF;margin:0;">Turn your next chapter into your next question bank.</h2>
+    <p style="font-family:'Karla',sans-serif;font-size:18px;line-height:1.6;color:#FFFFFF;opacity:0.85;margin:16px 0 0;">Upload a PDF and get your first set of questions in minutes.</p>
+    <div style="margin-top:32px;">
+      <button style="background:#FFFFFF;color:var(--accent-dark);font-family:'Sora',sans-serif;font-weight:600;font-size:16px;padding:14px 28px;border-radius:12px;">Upload your first PDF</button>
+    </div>
+    <p style="font-family:'Karla',sans-serif;font-size:13px;color:#FFFFFF;opacity:0.65;font-style:italic;margin:16px 0 0;">[Add your trial or pricing details here]</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="padding:64px clamp(24px,6vw,64px) 40px;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px;">
+
+      <div style="flex:1 1 260px;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:32px;height:32px;border-radius:9px;background:var(--accent);display:flex;align-items:center;justify-content:center;gap:2.5px;flex-shrink:0;">
+            <span style="display:block;width:2.5px;height:9px;background:#fff;border-radius:2px;"></span>
+            <span style="display:block;width:2.5px;height:14px;background:#fff;border-radius:2px;"></span>
+            <span style="display:block;width:2.5px;height:7px;background:#fff;border-radius:2px;"></span>
+          </div>
+          <span style="font-family:'Sora',sans-serif;font-weight:700;font-size:18px;color:var(--text);">Talim</span>
+        </div>
+        <p style="font-family:'Karla',sans-serif;font-size:14px;color:var(--text-muted);margin:12px 0 0;max-width:260px;">AI-powered active learning from your own material.</p>
+      </div>
+
+      <div style="flex:0 1 160px;">
+        <div style="font-family:'Sora',sans-serif;font-weight:600;font-size:14px;color:var(--text);">Product</div>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px;">
+          <a href="#features" style="font-family:'Karla',sans-serif;font-size:14px;color:var(--text-muted);">Features</a>
+          <a href="#how-it-works" style="font-family:'Karla',sans-serif;font-size:14px;color:var(--text-muted);">How it works</a>
+          <a href="#" style="font-family:'Karla',sans-serif;font-size:14px;color:var(--text-muted);">Pricing</a>
+        </div>
+      </div>
+
+      <div style="flex:0 1 160px;">
+        <div style="font-family:'Sora',sans-serif;font-weight:600;font-size:14px;color:var(--text);">Company</div>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px;">
+          <a href="#" style="font-family:'Karla',sans-serif;font-size:14px;color:var(--text-muted);">About</a>
+          <a href="#" style="font-family:'Karla',sans-serif;font-size:14px;color:var(--text-muted);">Contact</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="border-top:1px solid var(--card-border);margin-top:40px;padding-top:24px;">
+      <p style="font-family:'Karla',sans-serif;font-size:13px;color:var(--text-muted);margin:0;">&copy; 2026 Talim. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

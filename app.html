@@ -1,0 +1,1214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talim — Question Bank Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --accent: #5C8A6A;
+    --accent-dark: #2E5039;
+    --bg: #FAFBF7;
+    --bg-alt: #F2F8F1;
+    --bg-alt-2: #E7F2E6;
+    --card-border: #E7EEE8;
+    --text: #223226;
+    --text-muted: #5B6B5E;
+    --error: #B3432B;
+    --error-bg: #FBEDE8;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: 'Karla', sans-serif; color: var(--text); background: var(--bg); }
+  a { color: var(--accent-dark); }
+  button { font-family: inherit; cursor: pointer; border: none; }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  h1, h2, h3 { margin: 0; }
+  @keyframes talim-spin { to { transform: rotate(360deg); } }
+  @keyframes talim-dot { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+</style>
+</head>
+<body>
+
+<header style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:20px clamp(24px,6vw,64px);border-bottom:1px solid var(--card-border);">
+  <div style="display:flex;align-items:center;gap:12px;">
+    <div style="width:32px;height:32px;border-radius:9px;background:var(--accent);display:flex;align-items:center;justify-content:center;gap:2.5px;flex-shrink:0;">
+      <span style="display:block;width:2.5px;height:9px;background:#fff;border-radius:2px;"></span>
+      <span style="display:block;width:2.5px;height:14px;background:#fff;border-radius:2px;"></span>
+      <span style="display:block;width:2.5px;height:7px;background:#fff;border-radius:2px;"></span>
+    </div>
+    <span style="font-family:'Sora',sans-serif;font-weight:700;font-size:18px;">Talim</span>
+    <span style="font-family:'Karla',sans-serif;font-size:12px;font-weight:700;color:var(--accent);background:var(--bg-alt-2);padding:4px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:0.04em;">Prototype</span>
+  </div>
+  <a href="index.html" style="font-family:'Karla',sans-serif;font-weight:600;font-size:14px;">&larr; Back to landing page</a>
+</header>
+
+<main style="max-width:760px;margin:0 auto;padding:56px clamp(24px,6vw,64px) 96px;">
+
+  <h1 style="font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(26px,4vw,34px);line-height:1.2;">Turn a PDF or text file into a question bank</h1>
+  <p style="font-family:'Karla',sans-serif;font-size:16px;line-height:1.6;color:var(--text-muted);margin-top:12px;max-width:600px;">
+    Everything below runs locally in this browser tab &mdash; the file, the embeddings, and the question generation never leave your machine. The first run downloads two small AI models (cached after that).
+  </p>
+
+  <div id="engine-note" style="margin-top:20px;display:flex;align-items:center;gap:8px;font-family:'Karla',sans-serif;font-size:13px;color:var(--text-muted);">
+    <span id="engine-dot" style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0;"></span>
+    <span id="engine-text">Checking for WebGPU acceleration&hellip;</span>
+  </div>
+
+  <!-- UPLOAD PANEL -->
+  <section style="margin-top:32px;background:#FFFFFF;border:1px solid var(--card-border);border-radius:16px;padding:28px;">
+
+    <label for="file-input" id="drop-zone" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:1.5px dashed var(--card-border);border-radius:12px;padding:36px 20px;text-align:center;cursor:pointer;transition:border-color 0.15s;">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent);"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+      <span style="font-family:'Sora',sans-serif;font-weight:600;font-size:15px;">Click to choose, or drag a file here</span>
+      <span style="font-family:'Karla',sans-serif;font-size:13px;color:var(--text-muted);">PDF or TXT</span>
+      <span id="file-name" style="font-family:'Karla',sans-serif;font-size:13px;color:var(--accent-dark);font-weight:600;"></span>
+    </label>
+    <input id="file-input" type="file" accept=".pdf,.txt,text/plain,application/pdf" style="display:none;">
+
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:24px;flex-wrap:wrap;">
+      <div style="flex:1 1 240px;">
+        <label for="q-count" style="font-family:'Karla',sans-serif;font-size:13px;font-weight:600;color:var(--text);">Number of questions: <span id="q-count-label">8</span></label>
+        <input id="q-count" type="range" min="3" max="15" value="8" style="width:100%;margin-top:8px;accent-color:var(--accent);">
+      </div>
+      <button id="generate-btn" disabled style="background:var(--accent);color:#fff;font-family:'Sora',sans-serif;font-weight:600;font-size:15px;padding:13px 26px;border-radius:10px;flex-shrink:0;">Generate question bank</button>
+    </div>
+
+    <div id="error-banner" style="display:none;margin-top:20px;background:var(--error-bg);color:var(--error);border-radius:10px;padding:14px 16px;font-family:'Karla',sans-serif;font-size:14px;line-height:1.5;"></div>
+
+    <div id="status-panel" style="display:none;margin-top:24px;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <svg id="status-spinner" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" style="animation:talim-spin 0.9s linear infinite;"><circle cx="12" cy="12" r="9" stroke-opacity="0.25"></circle><path d="M21 12a9 9 0 0 0-9-9"></path></svg>
+        <span id="status-text" style="font-family:'Karla',sans-serif;font-size:14px;font-weight:600;color:var(--text);">Working&hellip;</span>
+      </div>
+      <div style="height:6px;border-radius:3px;background:var(--card-border);margin-top:12px;overflow:hidden;">
+        <div id="status-bar" style="width:0%;height:100%;background:var(--accent);border-radius:3px;transition:width 0.2s;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results" style="display:none;margin-top:40px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+      <h2 style="font-family:'Sora',sans-serif;font-weight:700;font-size:20px;">Question bank</h2>
+      <button id="reset-btn" style="background:none;color:var(--accent-dark);font-family:'Sora',sans-serif;font-weight:600;font-size:14px;padding:8px 4px;">Start over</button>
+    </div>
+    <div id="results-list" style="display:flex;flex-direction:column;gap:16px;margin-top:20px;"></div>
+  </section>
+
+</main>
+
+<footer style="max-width:760px;margin:0 auto;padding:24px clamp(24px,6vw,64px) 40px;text-align:center;">
+  <p style="font-family:'Karla',sans-serif;font-size:13px;color:var(--text-muted);margin:0;">Talim question-bank prototype · v0.4.0</p>
+</footer>
+
+<script type="module">
+import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3';
+import * as pdfjsLib from 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4/build/pdf.mjs';
+
+pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4/build/pdf.worker.min.mjs';
+env.allowLocalModels = false;
+env.useBrowserCache = true;
+
+const EMBED_MODEL = 'Xenova/all-MiniLM-L6-v2';
+const GEN_MODEL = 'onnx-community/Qwen2.5-0.5B-Instruct';
+const ASR_MODEL = 'Xenova/whisper-tiny.en';
+
+// `navigator.gpu` existing is not proof a real adapter is available (headless/sandboxed
+// browsers and some driver setups expose the API but fail at adapter creation) - actually
+// requesting an adapter is the only reliable check, and it's cheap since it does no downloads.
+async function detectDevice() {
+  if (typeof navigator === 'undefined' || !navigator.gpu) return 'wasm';
+  try {
+    const adapter = await navigator.gpu.requestAdapter();
+    return adapter ? 'webgpu' : 'wasm';
+  } catch {
+    return 'wasm';
+  }
+}
+const device = await detectDevice();
+
+const els = {
+  engineText: document.getElementById('engine-text'),
+  engineDot: document.getElementById('engine-dot'),
+  fileInput: document.getElementById('file-input'),
+  dropZone: document.getElementById('drop-zone'),
+  fileName: document.getElementById('file-name'),
+  qCount: document.getElementById('q-count'),
+  qCountLabel: document.getElementById('q-count-label'),
+  generateBtn: document.getElementById('generate-btn'),
+  errorBanner: document.getElementById('error-banner'),
+  statusPanel: document.getElementById('status-panel'),
+  statusText: document.getElementById('status-text'),
+  statusBar: document.getElementById('status-bar'),
+  results: document.getElementById('results'),
+  resultsList: document.getElementById('results-list'),
+  resetBtn: document.getElementById('reset-btn'),
+};
+
+// Generation always runs on WASM regardless of device (see the note where the generation model
+// loads) - WebGPU is only ever used for embeddings, so the status line shouldn't claim "fast"
+// for a step that isn't actually accelerated.
+els.engineText.textContent = device === 'webgpu'
+  ? 'WebGPU available for embeddings; question-writing runs on WebAssembly for reliability.'
+  : 'No WebGPU adapter available — running on WebAssembly throughout (works, but noticeably slower). Chrome or Edge give the best performance.';
+
+let selectedFile = null;
+let embedder = null;
+let generator = null;
+let transcriber = null;
+
+// Real reported failure: refreshing the page while a generation or transcription was actively
+// running froze the tab (Chrome's "Page Unresponsive" dialog) - the underlying WASM call blocks
+// the main thread badly enough that even a reload request can't get serviced in time. This can't
+// be prevented outright without a real worker thread, but warning before letting the user
+// navigate away mid-computation turns a silent freeze into an informed choice.
+let isBusy = false;
+window.addEventListener('beforeunload', (e) => {
+  if (!isBusy) return;
+  e.preventDefault();
+  e.returnValue = '';
+});
+
+els.dropZone.addEventListener('dragover', (e) => { e.preventDefault(); els.dropZone.style.borderColor = 'var(--accent)'; });
+els.dropZone.addEventListener('dragleave', () => { els.dropZone.style.borderColor = 'var(--card-border)'; });
+els.dropZone.addEventListener('drop', (e) => {
+  e.preventDefault();
+  els.dropZone.style.borderColor = 'var(--card-border)';
+  if (e.dataTransfer.files[0]) {
+    els.fileInput.files = e.dataTransfer.files;
+    onFileChosen(e.dataTransfer.files[0]);
+  }
+});
+els.fileInput.addEventListener('change', () => {
+  if (els.fileInput.files[0]) onFileChosen(els.fileInput.files[0]);
+});
+els.qCount.addEventListener('input', () => { els.qCountLabel.textContent = els.qCount.value; });
+els.generateBtn.addEventListener('click', runPipeline);
+els.resetBtn.addEventListener('click', resetAll);
+
+function onFileChosen(file) {
+  const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+  const isTxt = file.type === 'text/plain' || file.name.toLowerCase().endsWith('.txt');
+  hideError();
+  if (!isPdf && !isTxt) {
+    showError('Please choose a PDF or TXT file.');
+    selectedFile = null;
+    els.generateBtn.disabled = true;
+    return;
+  }
+  selectedFile = file;
+  els.fileName.textContent = file.name;
+  els.generateBtn.disabled = false;
+}
+
+function showError(message) {
+  els.errorBanner.textContent = message;
+  els.errorBanner.style.display = 'block';
+}
+function hideError() {
+  els.errorBanner.style.display = 'none';
+}
+function setStatus(text, fraction) {
+  els.statusPanel.style.display = 'block';
+  els.statusText.textContent = text;
+  els.statusBar.style.width = Math.round(Math.max(0, Math.min(1, fraction)) * 100) + '%';
+}
+function resetAll() {
+  selectedFile = null;
+  els.fileInput.value = '';
+  els.fileName.textContent = '';
+  els.generateBtn.disabled = true;
+  els.results.style.display = 'none';
+  els.resultsList.innerHTML = '';
+  els.statusPanel.style.display = 'none';
+  hideError();
+}
+
+// --- Text extraction ---
+
+async function extractSegments(file) {
+  const isPdf = file.name.toLowerCase().endsWith('.pdf') || file.type === 'application/pdf';
+  if (!isPdf) {
+    const text = await file.text();
+    return [{ page: null, text }];
+  }
+  const buffer = await file.arrayBuffer();
+  let pdf;
+  try {
+    pdf = await pdfjsLib.getDocument({ data: buffer }).promise;
+  } catch (err) {
+    if (err && err.name === 'PasswordException') {
+      throw new Error('This PDF is password-protected. Please upload an unlocked file.');
+    }
+    throw new Error("We couldn't read this file. Please make sure it's a valid PDF.");
+  }
+  const segments = [];
+  for (let p = 1; p <= pdf.numPages; p++) {
+    setStatus(`Reading page ${p} of ${pdf.numPages}…`, (p - 1) / pdf.numPages * 0.15);
+    const page = await pdf.getPage(p);
+    const content = await page.getTextContent();
+    const text = content.items.map((it) => it.str).join(' ');
+    segments.push({ page: p, text });
+  }
+  return segments;
+}
+
+// --- TESTABLE LOGIC START ---
+// Everything between these two markers is pure and DOM/model-free (chunking, diverse-passage
+// selection, output parsing/validation). tests/extract-logic.mjs pulls this exact block out of
+// this file at test time, so tests/unit.test.mjs always runs against the real, shipped code -
+// there's no separate copy of this logic to drift out of sync. (It stays inlined here rather
+// than in its own imported module because a relative ES module import fails under file:// with
+// a CORS error, which would break the "just open this file, no server" design of this app.)
+
+const MIN_CHUNK_LEN = 150;
+const MAX_CHUNK_LEN = 900;
+
+// A book has pages that are real text but aren't content anyone should be quizzed on: copyright
+// and license notices, tables of contents, indexes, acknowledgments. All of them are dropped
+// before chunking rather than left for the model to fail on trying to ask a question about them.
+//
+// The length cap matters more than it looks: a real PDF page is its own segment, so a page
+// that's genuinely just a copyright notice or a contents listing is short - but a .txt upload
+// has no page boundaries at all, so the whole file arrives as ONE segment. Without the cap, a
+// short notice glued to the front of a long file would flag - and drop - the entire book along
+// with it. Capping the match to short segments means only an isolated non-content page gets
+// excluded; the same wording merged into a much longer segment is left in place rather than
+// taking the real content down with it.
+const NON_CONTENT_MAX_LEN = 1500;
+function looksLikeNonContent(text) {
+  const trimmed = text.trim();
+  if (trimmed.length > NON_CONTENT_MAX_LEN) return false;
+  const lower = trimmed.toLowerCase();
+
+  // Copyright / license boilerplate ("authorized free edition", "for your personal enjoyment
+  // only", "all rights reserved" - this wording is close to identical across obooko, Smashwords,
+  // and similar free-ebook sites).
+  const licenseSignals = [
+    'all rights reserved',
+    'may not be reproduced',
+    'may not be re-sold',
+    'may not be resold',
+    'given away to other people',
+    'for your personal enjoyment',
+    'for your personal use',
+    'licensed for your personal',
+    'authorized free edition',
+    'written permission',
+    'no part of this',
+    'demand a refund',
+    'isbn',
+  ];
+  let licenseHits = licenseSignals.filter((s) => lower.includes(s)).length;
+  if (lower.includes('copyright') || lower.includes('©')) licenseHits++;
+  if (licenseHits >= 2) return true;
+
+  // Acknowledgments pages. Requiring 2+ hits (as above) matters here too: a character can say
+  // "thank you" or "I'm grateful" in ordinary dialogue, but these specific phrases in
+  // combination are distinctly publishing-acknowledgments language, not something two people say
+  // to each other in a scene.
+  const acknowledgmentSignals = [
+    'acknowledgments',
+    'acknowledgements',
+    'i would like to thank',
+    'i wish to thank',
+    'my editor',
+    'my agent',
+    "wouldn't have been possible without",
+  ];
+  if (acknowledgmentSignals.filter((s) => lower.includes(s)).length >= 2) return true;
+
+  // Table of contents / index. These read as short, numeric-heavy lines ("Chapter One .... 5",
+  // "mitochondria, 12, 45, 90") rather than prose, which a heading match or a plain word-based
+  // check can miss - so alongside a heading match, a page is flagged if a large share of its
+  // "words" are bare numbers, or it contains genuine dot-leader runs. The 6-dot minimum matters:
+  // a normal prose ellipsis is exactly three dots ("..."), which real narrative uses often for
+  // dramatic pause - six or more consecutive dots doesn't occur in ordinary prose at all.
+  if (/^(table of contents|contents|index)\b/.test(lower)) return true;
+  const words = trimmed.split(/\s+/).filter(Boolean);
+  if (words.length >= 8) {
+    const numericTokenRatio = words.filter((w) => /^\d+[.,]?$/.test(w)).length / words.length;
+    const hasDotLeader = /\.{6,}/.test(trimmed);
+    if (numericTokenRatio > 0.25 || hasDotLeader) return true;
+  }
+
+  return false;
+}
+
+// A chunk built from the tail end of a page can end mid-sentence if the physical page break in
+// the source PDF itself fell mid-sentence - a real, repeatedly observed cause of generation
+// failures: a model asked to write a question about text that trails off unfinished tends to
+// react to the incompleteness (echoing the mood, or just not following the format at all)
+// rather than do the actual task. Trimming back to the last complete sentence gives it a
+// self-contained unit to work with. Left unchanged if there's no sentence boundary anywhere in
+// the text - better an incomplete chunk than an empty one.
+function trimToLastCompleteSentence(text) {
+  if (/[.?!]["')\]]?$/.test(text)) return text;
+  const lastTerminator = Math.max(text.lastIndexOf('.'), text.lastIndexOf('?'), text.lastIndexOf('!'));
+  if (lastTerminator === -1) return text;
+  return text.slice(0, lastTerminator + 1).trim();
+}
+
+// Chunks never cross a page boundary, so every chunk keeps an exact page reference for the
+// "source passage" shown alongside each question.
+function chunkSegments(segments) {
+  const chunks = [];
+  for (const seg of segments) {
+    const normalized = seg.text.replace(/\s+/g, ' ').trim();
+    if (!normalized) continue;
+    const sentences = normalized.split(/(?<=[.?!])\s+/);
+    let current = '';
+    for (const sentence of sentences) {
+      if (current && (current.length + sentence.length + 1) > MAX_CHUNK_LEN) {
+        chunks.push({ page: seg.page, text: current.trim() });
+        current = sentence;
+      } else {
+        current = current ? current + ' ' + sentence : sentence;
+      }
+    }
+    if (current.trim()) chunks.push({ page: seg.page, text: current.trim() });
+  }
+  return chunks
+    .map((c) => ({ ...c, text: trimToLastCompleteSentence(c.text) }))
+    .filter((c) => c.text.length >= MIN_CHUNK_LEN);
+}
+
+function cosineSim(a, b) {
+  let dot = 0, na = 0, nb = 0;
+  for (let i = 0; i < a.length; i++) { dot += a[i] * b[i]; na += a[i] * a[i]; nb += b[i] * b[i]; }
+  return dot / (Math.sqrt(na) * Math.sqrt(nb) + 1e-8);
+}
+
+// Anchors are picked by farthest-point sampling over the embeddings rather than evenly by
+// position, so the question bank covers semantically distinct parts of the document instead of
+// clustering wherever the densest pages happen to be.
+function selectDiverseAnchors(embeddings, k) {
+  const n = embeddings.length;
+  k = Math.min(k, n);
+  if (k <= 0) return [];
+  const chosen = [0];
+  const maxSimToChosen = new Array(n).fill(-Infinity);
+  while (chosen.length < k) {
+    const last = chosen[chosen.length - 1];
+    for (let i = 0; i < n; i++) {
+      const sim = cosineSim(embeddings[i], embeddings[last]);
+      if (sim > maxSimToChosen[i]) maxSimToChosen[i] = sim;
+    }
+    let bestIdx = -1, bestScore = Infinity;
+    for (let i = 0; i < n; i++) {
+      if (chosen.includes(i)) continue;
+      if (maxSimToChosen[i] < bestScore) { bestScore = maxSimToChosen[i]; bestIdx = i; }
+    }
+    chosen.push(bestIdx);
+  }
+  return chosen.sort((a, b) => a - b);
+}
+
+function extractJsonObject(text) {
+  const start = text.indexOf('{');
+  if (start === -1) return null;
+  let depth = 0;
+  for (let i = start; i < text.length; i++) {
+    if (text[i] === '{') depth++;
+    if (text[i] === '}') {
+      depth--;
+      if (depth === 0) {
+        try { return JSON.parse(text.slice(start, i + 1)); } catch { return null; }
+      }
+    }
+  }
+  return null;
+}
+
+// The model occasionally gets the actual content right - a coherent, on-topic question and
+// answer - but slips on strict JSON grammar: forgetting to quote a string value, or missing the
+// comma between the two fields (both seen in real output: `"question": How did ... plan?\n
+// "answer": She turned away\n}`, no quotes around either value, no comma between them). That's a
+// formatting mistake worth repairing rather than throwing the whole attempt away and burning
+// another generation call - this matches the literal "question"/"answer" key labels directly
+// instead of requiring well-formed JSON around them, so it only ever fires on text that already
+// contains those labels; anything else (a completely different failure shape) still falls
+// through to null exactly as before.
+function extractQuestionAnswerLoose(text) {
+  const qMatch = text.match(/"question"\s*:\s*"?(.*?)"?\s*(?:,|\n\s*"?answer"?\s*:|\}|$)/is);
+  const aMatch = text.match(/"answer"\s*:\s*"?(.*?)"?\s*(?:,|\n\s*"?question"?\s*:|\}|$)/is);
+  if (!qMatch || !aMatch) return null;
+  const question = qMatch[1].trim();
+  const answer = aMatch[1].trim();
+  if (!question || !answer) return null;
+  return { question, answer };
+}
+
+function getAssistantText(output) {
+  const generated = output[0].generated_text;
+  if (typeof generated === 'string') return generated;
+  const last = generated[generated.length - 1];
+  return last && last.content ? last.content : '';
+}
+
+// Small models under greedy decoding occasionally fall into a repetition loop (the same short
+// phrase over and over) instead of stopping - a known failure mode, not a parsing edge case.
+// Flags it by looking for any short substring that recurs suspiciously often in the text.
+function looksDegenerate(text) {
+  if (!text || text.length < 3) return true;
+  for (let len = 6; len <= 20; len += 2) {
+    const counts = new Map();
+    for (let i = 0; i + len <= text.length; i++) {
+      const gram = text.slice(i, i + len);
+      const n = (counts.get(gram) || 0) + 1;
+      if (n >= 5) return true;
+      counts.set(gram, n);
+    }
+  }
+  return false;
+}
+
+// A model asked to "write a question" can still hand back a well-formed, non-repetitive
+// declarative statement instead - it passes JSON parsing and looksDegenerate fine, it's just not
+// actually a question. A trailing "?" is a cheap, reliable enough signal that it is one.
+function looksLikeAQuestion(text) {
+  return typeof text === 'string' && text.includes('?');
+}
+
+// The model can produce a technically-valid outer JSON object whose "question" or "answer"
+// value is itself a second, garbled attempt at the same JSON structure - e.g. a real report:
+// question: '{ "$question\\": "What did the letter contain which Evelyn chose not to read?'.
+// The outer JSON parses fine, both fields are non-empty, the question ends in "?" - every other
+// check here passes, because none of them look at whether the *value itself* still has leftover
+// structural debris. "{", "}", and a literal backslash essentially never appear in ordinary
+// prose, so their presence is a reliable sign that something went wrong here, unlike relying on
+// punctuation choices a real passage might legitimately use (quotes, ellipses).
+function looksLikeRawArtifact(text) {
+  return typeof text !== 'string' || /[{}\\]/.test(text);
+}
+
+// The system prompt includes a worked example (an oak tree passage) to anchor the model's output
+// format - real usage showed it sometimes echoing that example's own content instead of applying
+// its format to the actual passage (observed verbatim: "over five hundred years", "Here are the
+// examples"). A model copying the example is exactly as unusable as any other wrong answer, so
+// this is checked for like any other failure mode rather than left to slip through.
+function looksLikeExampleLeakage(text) {
+  const lower = String(text).toLowerCase();
+  const signals = ['oak tree', 'acorns', 'five hundred years', 'here are the examples', 'here is the example'];
+  return signals.some((s) => lower.includes(s));
+}
+
+// --- Time estimates ---
+// All estimates here are adaptive, not guessed upfront: network speed and generation speed both
+// vary hugely between machines and even between runs on the same machine (this session alone saw
+// the same ~750MB download take anywhere from under a minute to several minutes) - a static
+// guess would be confidently wrong most of the time. Measuring actual progress as it happens and
+// projecting forward is honest about what's actually known at any given moment.
+
+function formatDuration(ms) {
+  if (!isFinite(ms) || ms < 0) return '';
+  const totalSeconds = Math.round(ms / 1000);
+  if (totalSeconds < 1) return 'a moment';
+  if (totalSeconds < 60) return `~${totalSeconds}s`;
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+  return seconds > 0 ? `~${minutes}m ${seconds}s` : `~${minutes}m`;
+}
+
+// For a single 0-100% progress stream (a model download): projects total time from elapsed time
+// and percent complete so far. Skipped below ~3% - too little signal yet to project from without
+// the estimate swinging wildly on the first couple of progress events.
+function estimateRemainingFromProgress(elapsedMs, progressPercent) {
+  if (progressPercent <= 3) return '';
+  const totalEstimate = (elapsedMs / progressPercent) * 100;
+  return formatDuration(totalEstimate - elapsedMs);
+}
+
+// A model download is actually several files (weights, tokenizer, config, ...), each reported as
+// its own independent 0-100% progress stream through the same callback - a real observed
+// sequence: 100% (file A finishes), then 37% (file B has already started, at a lower percent
+// than where file A left off). A single shared start time would measure "elapsed since file A
+// began" but apply it to file B's percentage, wildly overstating how long file B has actually
+// been running. Tracking a separate start time per file name fixes that.
+function createDownloadEtaTracker() {
+  const starts = new Map();
+  return (d) => {
+    if (d.status !== 'progress') return '';
+    const key = d.file || 'default';
+    if (!starts.has(key)) starts.set(key, performance.now());
+    return estimateRemainingFromProgress(performance.now() - starts.get(key), d.progress || 0);
+  };
+}
+
+// For a sequence of discrete steps (embedding N chunks, writing N questions): averages the
+// duration of steps completed so far and projects that rate across the steps still to go.
+function createEtaTracker() {
+  const durations = [];
+  return {
+    record(ms) { durations.push(ms); },
+    estimate(remainingSteps) {
+      if (durations.length === 0 || remainingSteps <= 0) return '';
+      const avg = durations.reduce((a, b) => a + b, 0) / durations.length;
+      return formatDuration(avg * remainingSteps);
+    },
+  };
+}
+
+// Runs a raw model response through every validation rule and returns either the clean result or
+// the specific reason it failed - the single source of truth both for the accept/reject decision
+// and for the human-readable explanation shown on a fallback card, so the two can never drift
+// apart (previously each check logged its own console.warn with no user-facing equivalent, so
+// finding out why a card failed meant opening devtools and reading raw output dumps).
+function classifyGenerationAttempt(text) {
+  const parsed = extractJsonObject(text) || extractQuestionAnswerLoose(text);
+  if (!parsed || !parsed.question || !parsed.answer) {
+    return { ok: false, reason: "the model's response wasn't valid JSON and couldn't be recovered" };
+  }
+  const question = String(parsed.question).trim();
+  const answer = String(parsed.answer).trim();
+  if (looksDegenerate(question) || looksDegenerate(answer)) {
+    return { ok: false, reason: 'the model repeated itself in a loop instead of answering' };
+  }
+  if (!looksLikeAQuestion(question)) {
+    return { ok: false, reason: "the model's response wasn't phrased as a question" };
+  }
+  if (looksLikeExampleLeakage(question) || looksLikeExampleLeakage(answer)) {
+    return { ok: false, reason: "the model echoed the prompt's worked example instead of answering about the actual passage" };
+  }
+  if (looksLikeRawArtifact(question) || looksLikeRawArtifact(answer)) {
+    return { ok: false, reason: "the model's response still contained raw formatting debris (stray braces or backslashes)" };
+  }
+  return { ok: true, question, answer };
+}
+
+// --- Spoken-question matching ---
+// Step 1 of the practice flow asks the user to read the question aloud, word for word, before
+// moving on to answering it. Speech-to-text is never going to be perfect, so this can't require
+// a literal string match - it needs to tolerate the transcriber's own noise (a dropped article, a
+// misheard homophone) without letting the user skip past the exercise by mumbling something
+// vaguely similar. An LCS-based word alignment gives both: a numeric score to gate on, and a
+// word-by-word diff to show the user what actually landed, so a failed attempt is legible rather
+// than just "try again".
+
+function normalizeWords(text) {
+  return String(text)
+    .toLowerCase()
+    .replace(/[^a-z0-9\s']/gi, ' ')
+    .split(/\s+/)
+    .filter(Boolean);
+}
+
+// Aligns `spoken` against `expected` via longest-common-subsequence and tags each expected word
+// as 'match' (found, in order) or 'missing' (skipped, or the ASR heard something else there).
+// Insertions in `spoken` (filler words, false starts) don't count against the score at all -
+// only whether every expected word was actually said, in the right order, matters here.
+function alignWordsToExpected(expected, spoken) {
+  const n = expected.length, m = spoken.length;
+  const dp = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+  for (let i = 1; i <= n; i++) {
+    for (let j = 1; j <= m; j++) {
+      dp[i][j] = expected[i - 1] === spoken[j - 1] ? dp[i - 1][j - 1] + 1 : Math.max(dp[i - 1][j], dp[i][j - 1]);
+    }
+  }
+  const tags = new Array(n).fill('missing');
+  let i = n, j = m;
+  while (i > 0 && j > 0) {
+    if (expected[i - 1] === spoken[j - 1]) {
+      tags[i - 1] = 'match';
+      i--; j--;
+    } else if (dp[i - 1][j] >= dp[i][j - 1]) {
+      i--;
+    } else {
+      j--;
+    }
+  }
+  return { matchedCount: dp[n][m], tags };
+}
+
+// The threshold is a deliberate accommodation for STT noise, not a grading curve: 100% would
+// mean a single misheard word (which happens routinely even with a real transcript) fails the
+// whole reading, which would make the exercise feel broken rather than strict.
+const QUESTION_MATCH_THRESHOLD = 0.8;
+
+function compareSpokenToExpected(expectedText, spokenText) {
+  const expectedWords = normalizeWords(expectedText);
+  const spokenWords = normalizeWords(spokenText);
+  if (expectedWords.length === 0) return { ratio: 0, passed: false, diff: [] };
+  const { matchedCount, tags } = alignWordsToExpected(expectedWords, spokenWords);
+  const ratio = matchedCount / expectedWords.length;
+  const diff = expectedWords.map((word, idx) => ({ word, status: tags[idx] }));
+  return { ratio, passed: ratio >= QUESTION_MATCH_THRESHOLD, diff };
+}
+// --- TESTABLE LOGIC END ---
+
+async function generateQuestionForChunk(passage) {
+  // A worked example earns its place here: abstract instructions alone let a small model drift
+  // into free-associating about something else entirely (real observed failure: asked to write a
+  // question about a scene in a novel, it produced unrelated sentences about "online activity"
+  // and "posts users can share" - not malformed JSON, just a completely different task). Showing
+  // the exact input/output shape once anchors the model far more reliably than describing it. The
+  // example passage is deliberately unrelated to the user's material so its content doesn't leak
+  // into unrelated questions.
+  const messages = [
+    {
+      role: 'system',
+      content: 'You write study questions from a passage of a book. Given a passage, write exactly one question that tests understanding of it, and a concise correct answer grounded only in the passage. Respond with ONLY a JSON object in this exact shape, with no other text before or after it.\n\nExample - given the passage "The oak tree can live for over five hundred years and produces thousands of acorns each autumn.", a good response is:\n{"question": "How long can an oak tree live?", "answer": "Over five hundred years."}',
+    },
+    { role: 'user', content: passage },
+  ];
+
+  const attempt = async (label, genOptions) => {
+    // no_repeat_ngram_size is deliberately not used here: it hard-blocks any repeated 3-token
+    // span anywhere in the output, but valid JSON needs to repeat short spans (the quote/colon
+    // pattern before "question" and "answer", the closing "," etc.) - it was fighting the
+    // format itself, not just suppressing the repetition-loop failure mode. A mild
+    // repetition_penalty plus the resampled retry and classifyGenerationAttempt's checks carry
+    // that job instead, without constraining the model's ability to write valid JSON syntax.
+    const output = await generator(messages, { repetition_penalty: 1.15, ...genOptions });
+    const text = getAssistantText(output);
+    const result = classifyGenerationAttempt(text);
+    if (!result.ok) {
+      // Truncated deliberately: with devtools' "Preserve log" on, every one of these accumulates
+      // for the life of the tab, and a full passage plus a full (sometimes very long, rambling)
+      // raw model output logged on every rejected attempt adds up across a long session.
+      const truncate = (s) => (typeof s === 'string' && s.length > 200 ? s.slice(0, 200) + '…' : s);
+      console.warn(`[Talim] generation attempt (${label}) rejected: ${result.reason}.`, { passage: truncate(passage), rawOutput: truncate(text) });
+    }
+    return { ...result, label };
+  };
+
+  // Greedy decoding is the fast, usually-reliable path; if it produced unparsable or degenerate
+  // output, one resampled attempt is often enough to break out of whatever loop, format slip, or
+  // instruction-drift caused it. This used to run a third attempt, but every attempt is a full
+  // forward pass through a 0.5B-parameter model on the main thread (WASM has no real worker
+  // thread to isolate it in under file://, see the "fake worker" note elsewhere) - real usage
+  // showed that piling up several of these back to back, especially across many requested
+  // questions in one run with no breathing room in between, could exhaust the tab's memory and
+  // crash the whole page. Two attempts at a smaller token budget trades a little of that
+  // reliability back for not crashing, which is the more important property to have.
+  const attempts = [];
+  attempts.push(await attempt('direct', { max_new_tokens: 100, do_sample: false }));
+  if (attempts[0].ok) return attempts[0];
+  attempts.push(await attempt('resampled', { max_new_tokens: 100, do_sample: true, temperature: 0.6 }));
+  if (attempts[1].ok) return attempts[1];
+
+  return {
+    question: "Talim couldn't write a clean question from this passage — try regenerating.",
+    answer: '(No reference answer available for this passage.)',
+    failedAttempts: attempts.map((a) => ({ label: a.label, reason: a.reason })),
+  };
+}
+
+// --- Pipeline loading with a WebGPU -> WebAssembly fallback ---
+// `navigator.gpu` existing doesn't guarantee a working adapter (sandboxed/headless browsers and
+// some GPU/driver combinations expose the API but fail at adapter creation), so every pipeline
+// load attempts WebGPU only optimistically and falls back to wasm on failure. Once a failure is
+// seen, `webgpuUsable` flips off for the rest of the session so the (slower, already-known-bad)
+// second pipeline load doesn't repeat the same failed attempt.
+
+let webgpuUsable = device === 'webgpu';
+
+// Large model downloads are long-lived enough to run into an ordinary network hiccup (wifi
+// drop, a mobile connection switching towers) that has nothing to do with the model or device -
+// worth a few retries rather than failing the whole run over one dropped connection.
+async function withRetries(fn, attempts = 3, delayMs = 2000) {
+  let lastErr;
+  for (let i = 0; i < attempts; i++) {
+    try {
+      return await fn();
+    } catch (err) {
+      lastErr = err;
+      if (i < attempts - 1) {
+        els.statusText.textContent = `Network hiccup — retrying download (${i + 2}/${attempts})…`;
+        await new Promise((r) => setTimeout(r, delayMs));
+      }
+    }
+  }
+  throw lastErr;
+}
+
+async function createPipelineWithFallback(task, model, gpuExtra, cpuExtra, progress_callback, { forceWasm = false } = {}) {
+  const load = (opts) => withRetries(() => pipeline(task, model, { progress_callback, ...opts }));
+  if (webgpuUsable && !forceWasm) {
+    try {
+      return await load({ device: 'webgpu', ...gpuExtra });
+    } catch (err) {
+      console.warn(`WebGPU failed to load the "${task}" model, falling back to WebAssembly:`, err);
+      webgpuUsable = false;
+      els.engineText.textContent = 'WebGPU did not initialize on this machine — falling back to WebAssembly (slower).';
+    }
+  }
+  return await load({ device: 'wasm', ...cpuExtra });
+}
+
+// --- Speech: recording, transcription, loading ---
+// Generation always runs on WASM given how much trouble WebGPU caused for that task elsewhere in
+// this file - the same choice is made here too, for consistency and because it's untested
+// otherwise, even though transcription is a much more constrained task than free-form generation
+// and may not be equally fragile.
+
+async function loadTranscriber(onProgress) {
+  const downloadEta = createDownloadEtaTracker();
+  return createPipelineWithFallback('automatic-speech-recognition', ASR_MODEL, { dtype: 'q8' }, { dtype: 'q8' }, (d) => {
+    if (d.status !== 'progress') return;
+    const progress = d.progress || 0;
+    const eta = downloadEta(d);
+    onProgress(`Loading speech recognition… ${Math.round(progress)}%${eta ? ` (${eta} remaining)` : ''}`);
+  }, { forceWasm: true });
+}
+
+// One recorder instance is created fresh per recording rather than reused, since a MediaRecorder
+// is single-use (start -> stop) and holding a stream open between recordings would leave the
+// mic's "in use" indicator lit the whole time the user is reading a question or thinking through
+// an answer, not just while actually recording.
+function createRecorder() {
+  let mediaRecorder = null;
+  let stream = null;
+  let chunks = [];
+  return {
+    async start() {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      chunks = [];
+      mediaRecorder = new MediaRecorder(stream);
+      mediaRecorder.addEventListener('dataavailable', (e) => { if (e.data.size > 0) chunks.push(e.data); });
+      mediaRecorder.start();
+    },
+    stop() {
+      return new Promise((resolve) => {
+        mediaRecorder.addEventListener('stop', () => {
+          stream.getTracks().forEach((t) => t.stop());
+          resolve(new Blob(chunks, { type: mediaRecorder.mimeType || 'audio/webm' }));
+        }, { once: true });
+        mediaRecorder.stop();
+      });
+    },
+  };
+}
+
+async function transcribeBlob(blob, onProgress) {
+  if (!transcriber) transcriber = await loadTranscriber(onProgress || (() => {}));
+  const url = URL.createObjectURL(blob);
+  try {
+    const output = await transcriber(url);
+    const result = Array.isArray(output) ? output[0] : output;
+    return (result && result.text ? result.text : '').trim();
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+// --- Orchestration ---
+
+async function runPipeline() {
+  if (!selectedFile) return;
+  els.generateBtn.disabled = true;
+  els.results.style.display = 'none';
+  els.resultsList.innerHTML = '';
+  hideError();
+  isBusy = true;
+
+  try {
+    setStatus('Reading your file…', 0.02);
+    const segments = await extractSegments(selectedFile);
+    const totalText = segments.map((s) => s.text).join(' ').trim();
+    if (totalText.length < 200) {
+      throw new Error("We couldn't find enough text in this file. If it's a PDF, Talim doesn't support scanned/image-only pages yet — try a text-based PDF or a .txt file.");
+    }
+
+    setStatus('Splitting the material into passages…', 0.15);
+    const contentSegments = segments.filter((seg) => !looksLikeNonContent(seg.text));
+    const chunks = chunkSegments(contentSegments);
+    if (chunks.length === 0) {
+      throw new Error("This file didn't contain enough readable text to build questions from.");
+    }
+
+    if (!embedder) {
+      setStatus('Loading the embedding model (first time only)…', 0.2);
+      const downloadEta = createDownloadEtaTracker();
+      embedder = await createPipelineWithFallback('feature-extraction', EMBED_MODEL, { dtype: 'q8' }, { dtype: 'q8' }, (d) => {
+        if (d.status !== 'progress') return;
+        const progress = d.progress || 0;
+        const eta = downloadEta(d);
+        setStatus(`Downloading embedding model… ${Math.round(progress)}%${eta ? ` (${eta} remaining)` : ''}`, 0.2 + progress / 100 * 0.15);
+      });
+    }
+
+    const embeddings = [];
+    const embedEta = createEtaTracker();
+    for (let i = 0; i < chunks.length; i++) {
+      const eta = embedEta.estimate(chunks.length - i);
+      setStatus(`Embedding passages… (${i + 1}/${chunks.length})${eta ? ` (${eta} remaining)` : ''}`, 0.35 + (i / chunks.length) * 0.25);
+      const stepStart = performance.now();
+      const out = await embedder(chunks[i].text, { pooling: 'mean', normalize: true });
+      embedEta.record(performance.now() - stepStart);
+      embeddings.push(Array.from(out.data));
+    }
+
+    const desiredCount = parseInt(els.qCount.value, 10);
+    const anchorIdx = selectDiverseAnchors(embeddings, desiredCount);
+
+    // q4f16 (mixed 4-bit weights / fp16 activations) is the smaller, "correct" choice for WebGPU
+    // on paper, but real usage surfaced it producing far more broken generations (repetition
+    // loops, empty JSON, off-task rambling) than plain q4 ever has in extensive testing here.
+    // Switching WebGPU from q4f16 to plain q4 helped but did not fully close the gap. Reliability
+    // wins over speed: generation always runs on WASM now, regardless of whether a WebGPU adapter
+    // is available (the embedding model is untouched - it isn't generating free text, so it
+    // isn't a suspect for this class of failure).
+    async function loadGenerator() {
+      const downloadEta = createDownloadEtaTracker();
+      return createPipelineWithFallback('text-generation', GEN_MODEL, { dtype: 'q4' }, { dtype: 'q4' }, (d) => {
+        if (d.status !== 'progress') return;
+        const progress = d.progress || 0;
+        const eta = downloadEta(d);
+        setStatus(`Loading the question-writing model… ${Math.round(progress)}%${eta ? ` (${eta} remaining)` : ''}`, 0.6 + progress / 100 * 0.15);
+      }, { forceWasm: true });
+    }
+
+    if (!generator) generator = await loadGenerator();
+
+    const results = [];
+    const questionEta = createEtaTracker();
+    // Generated in batches of 3 (so 5 requested becomes a batch of 3, then a batch of 2) rather
+    // than one long unbroken run. Each batch boundary does two things: renders whatever's been
+    // generated so far - so if something goes wrong partway through a long run, the questions
+    // already written stay visible instead of being lost with the whole attempt - and recycles
+    // the generation pipeline. That second part matters because of a real reported tab crash:
+    // WASM's linear memory can only ever grow for the life of the page, and under file://, the
+    // runtime can't spin up a real worker thread (see the CORS warning about the top-level
+    // worker script elsewhere), falling back to a single-threaded "fake worker" - and by the
+    // library's own documented behavior, memory is properly reclaimed "only when the worker is
+    // closed". With no real worker to close, that reclamation may never fully happen no matter
+    // how small each individual call is. Explicitly disposing the pipeline and loading a fresh
+    // one between batches is the best available mitigation from here, though it isn't guaranteed
+    // to fully solve it on its own - serving over a real HTTP origin instead of file:// (so a
+    // genuine worker thread can load) is the more fundamental fix for that underlying cause.
+    const BATCH_SIZE = 3;
+    for (let i = 0; i < anchorIdx.length; i++) {
+      const eta = questionEta.estimate(anchorIdx.length - i);
+      setStatus(`Writing questions… (${i + 1}/${anchorIdx.length})${eta ? ` (${eta} remaining)` : ''}`, 0.78 + (i / anchorIdx.length) * 0.22);
+      const chunk = chunks[anchorIdx[i]];
+      const stepStart = performance.now();
+      const qa = await generateQuestionForChunk(chunk.text);
+      questionEta.record(performance.now() - stepStart);
+      results.push({ ...qa, page: chunk.page, source: chunk.text });
+
+      const isLast = i === anchorIdx.length - 1;
+      const isBatchBoundary = (i + 1) % BATCH_SIZE === 0;
+      if (isBatchBoundary || isLast) renderResults(results);
+      if (isLast) continue;
+
+      if (isBatchBoundary) {
+        setStatus(`Freeing up memory before the next batch… (${i + 1}/${anchorIdx.length} done)`, 0.78 + ((i + 1) / anchorIdx.length) * 0.22);
+        try {
+          await generator.dispose();
+        } catch (err) {
+          console.warn('[Talim] generator.dispose() failed (continuing anyway):', err);
+        }
+        generator = null;
+        generator = await loadGenerator();
+      } else {
+        // A real generation call is heavy enough on WASM's main thread that running the next one
+        // immediately, with zero gap, gives the browser no opportunity to do any housekeeping in
+        // between. This yield doesn't force garbage collection (nothing in JS can), but
+        // returning control to the event loop for a moment gives it a real chance to run.
+        await new Promise((r) => setTimeout(r, 150));
+      }
+    }
+
+    els.statusPanel.style.display = 'none';
+  } catch (err) {
+    console.error(err);
+    showError(err.message || 'Something went wrong while generating the question bank.');
+    els.statusPanel.style.display = 'none';
+  } finally {
+    els.generateBtn.disabled = false;
+    isBusy = false;
+  }
+}
+
+// Builds the two-step voice practice flow for one question: read the question aloud (checked
+// word-for-word against the actual text, tolerating STT noise), then speak an answer, before the
+// existing "Reveal answer & source" toggle lets the user check themselves. Kept separate from
+// renderResults so that function isn't a single sprawling per-card builder.
+function createPracticeBox(item) {
+  const box = document.createElement('div');
+  box.style.cssText = 'margin-top:16px;padding:16px 18px;background:var(--bg-alt);border-radius:10px;';
+
+  const micIconSvg = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>';
+
+  function clearBox() { box.innerHTML = ''; }
+
+  function actionButton(label) {
+    const btn = document.createElement('button');
+    btn.style.cssText = "display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font-family:'Sora',sans-serif;font-weight:600;font-size:14px;padding:11px 20px;border-radius:10px;";
+    const iconSpan = document.createElement('span');
+    iconSpan.innerHTML = micIconSvg;
+    iconSpan.style.cssText = 'display:flex;';
+    const labelSpan = document.createElement('span');
+    labelSpan.textContent = label;
+    btn.appendChild(iconSpan);
+    btn.appendChild(labelSpan);
+    return btn;
+  }
+
+  function noteLine(text, color) {
+    const p = document.createElement('p');
+    p.style.cssText = `font-family:'Karla',sans-serif;font-size:13px;line-height:1.6;color:${color || 'var(--text-muted)'};margin:10px 0 0;`;
+    p.textContent = text;
+    return p;
+  }
+
+  // Shows the transcript as individual word chips rather than a flowing sentence - makes each
+  // word Talim actually heard a distinct, visible unit, consistent with how diffLine below
+  // already breaks the expected question into words for the mismatch case.
+  function transcriptLine(label, text) {
+    const wrap = document.createElement('div');
+    wrap.style.cssText = 'margin-top:10px;';
+    const l = document.createElement('div');
+    l.style.cssText = "font-family:'Karla',sans-serif;font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.04em;";
+    l.textContent = label;
+    wrap.appendChild(l);
+
+    const words = text ? text.trim().split(/\s+/).filter(Boolean) : [];
+    const p = document.createElement('p');
+    p.style.cssText = 'margin:6px 0 0;';
+    if (words.length === 0) {
+      p.style.cssText += "font-family:'Karla',sans-serif;font-size:14px;color:var(--text-muted);font-style:italic;";
+      p.textContent = '(nothing heard)';
+    } else {
+      // A real space text node between chips, not just CSS margin: margin alone leaves no
+      // whitespace character between the words in the actual DOM text, which reads as one run-on
+      // word to screen readers and to copy/paste - confirmed by testing (innerText came back as
+      // "Ireallyhavenoidea..." with no spaces at all) rather than assumed.
+      words.forEach((word, idx) => {
+        const chip = document.createElement('span');
+        chip.textContent = word;
+        chip.style.cssText = "display:inline-block;font-family:'Karla',sans-serif;font-size:13px;color:var(--text);background:var(--bg-alt-2);padding:3px 8px;border-radius:6px;margin-bottom:4px;";
+        p.appendChild(chip);
+        if (idx < words.length - 1) p.appendChild(document.createTextNode(' '));
+      });
+    }
+    wrap.appendChild(p);
+    return wrap;
+  }
+
+  function diffLine(diff) {
+    const p = document.createElement('p');
+    p.style.cssText = "font-family:'Karla',sans-serif;font-size:14px;line-height:1.9;margin:10px 0 0;";
+    diff.forEach(({ word, status }) => {
+      const span = document.createElement('span');
+      span.textContent = word + ' ';
+      span.style.cssText = status === 'match'
+        ? 'color:var(--accent-dark);font-weight:700;'
+        : 'color:var(--text-muted);text-decoration:line-through;opacity:0.55;';
+      p.appendChild(span);
+    });
+    return p;
+  }
+
+  function recordingRow(instruction, onStop) {
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;align-items:center;gap:10px;';
+    const dot = document.createElement('span');
+    dot.style.cssText = 'width:10px;height:10px;border-radius:50%;background:var(--error);animation:talim-dot 1s ease-in-out infinite;flex-shrink:0;';
+    const text = document.createElement('span');
+    text.style.cssText = "font-family:'Karla',sans-serif;font-size:14px;color:var(--text);";
+    text.textContent = instruction;
+    const stopBtn = document.createElement('button');
+    stopBtn.style.cssText = "margin-left:auto;background:var(--accent-dark);color:#fff;font-family:'Sora',sans-serif;font-weight:600;font-size:13px;padding:8px 16px;border-radius:8px;flex-shrink:0;";
+    stopBtn.textContent = 'Stop';
+    stopBtn.addEventListener('click', onStop, { once: true });
+    row.appendChild(dot);
+    row.appendChild(text);
+    row.appendChild(stopBtn);
+    return row;
+  }
+
+  function statusLine(text) {
+    const p = document.createElement('p');
+    p.style.cssText = "font-family:'Karla',sans-serif;font-size:13px;color:var(--text-muted);margin:0;";
+    p.textContent = text;
+    return p;
+  }
+
+  async function runRecording({ instructionText, onDone }) {
+    clearBox();
+    const status = statusLine('Waiting for microphone access…');
+    box.appendChild(status);
+    let recorder;
+    try {
+      recorder = createRecorder();
+      await recorder.start();
+    } catch {
+      clearBox();
+      box.appendChild(noteLine("Couldn't access your microphone — check your browser's permission for this page. You can still use \"Reveal answer & source\" below.", 'var(--error)'));
+      return;
+    }
+    clearBox();
+    box.appendChild(recordingRow(instructionText, async () => {
+      clearBox();
+      const checking = statusLine('Checking…');
+      box.appendChild(checking);
+      const blob = await recorder.stop();
+      let transcript = '';
+      isBusy = true;
+      try {
+        transcript = await transcribeBlob(blob, (msg) => { checking.textContent = msg; });
+      } catch (err) {
+        console.error('[Talim] transcription failed:', err);
+        clearBox();
+        box.appendChild(noteLine('Something went wrong understanding that recording — try again, or use "Reveal answer & source" below.', 'var(--error)'));
+        return;
+      } finally {
+        isBusy = false;
+      }
+      onDone(transcript);
+    }));
+  }
+
+  function renderQuestionIdle() {
+    clearBox();
+    const btn = actionButton('Read the question aloud');
+    btn.addEventListener('click', () => {
+      runRecording({
+        instructionText: 'Reading the question aloud…',
+        onDone: (transcript) => {
+          const result = compareSpokenToExpected(item.question, transcript);
+          if (result.passed) {
+            renderQuestionVerified();
+          } else {
+            renderQuestionMismatch(result, transcript);
+          }
+        },
+      });
+    });
+    box.appendChild(btn);
+    box.appendChild(noteLine('Prefer not to use your mic? "Reveal answer & source" below works without it.'));
+  }
+
+  function renderQuestionMismatch(result, transcript) {
+    clearBox();
+    box.appendChild(noteLine("That didn't quite match — here's what landed:", 'var(--text)'));
+    box.appendChild(diffLine(result.diff));
+    box.appendChild(transcriptLine('What Talim heard', transcript));
+    const retryBtn = actionButton('Try again');
+    retryBtn.style.marginTop = '12px';
+    retryBtn.addEventListener('click', renderQuestionIdle);
+    box.appendChild(retryBtn);
+  }
+
+  function renderQuestionVerified() {
+    clearBox();
+    box.appendChild(noteLine('✓ Nice, that matched.', 'var(--accent-dark)'));
+    const continueBtn = actionButton('Speak your answer');
+    continueBtn.style.marginTop = '10px';
+    continueBtn.addEventListener('click', renderAnswerRecording);
+    box.appendChild(continueBtn);
+  }
+
+  function renderAnswerRecording() {
+    runRecording({
+      instructionText: 'Recording your answer…',
+      onDone: (transcript) => renderAnswerCaptured(transcript),
+    });
+  }
+
+  function renderAnswerCaptured(transcript) {
+    clearBox();
+    box.appendChild(transcriptLine('You said', transcript));
+    box.appendChild(noteLine('Click "Reveal answer & source" below to see how you did.'));
+    const retryBtn = document.createElement('button');
+    retryBtn.style.cssText = "margin-top:10px;background:none;color:var(--accent-dark);font-family:'Karla',sans-serif;font-weight:600;font-size:13px;padding:4px 0;";
+    retryBtn.textContent = 'Record my answer again';
+    retryBtn.addEventListener('click', renderAnswerRecording);
+    box.appendChild(retryBtn);
+  }
+
+  renderQuestionIdle();
+  return box;
+}
+
+function renderResults(items) {
+  els.resultsList.innerHTML = '';
+  items.forEach((item, i) => {
+    const card = document.createElement('div');
+    card.style.cssText = 'background:#FFFFFF;border:1px solid var(--card-border);border-radius:16px;padding:24px;';
+
+    const label = document.createElement('div');
+    label.style.cssText = "font-family:'Karla',sans-serif;font-size:12px;font-weight:700;color:var(--accent);letter-spacing:0.04em;text-transform:uppercase;";
+    label.textContent = `Question ${i + 1}` + (item.page ? ` · Page ${item.page}` : '');
+    card.appendChild(label);
+
+    const q = document.createElement('p');
+    q.style.cssText = "font-family:'Sora',sans-serif;font-weight:600;font-size:16px;color:var(--text);margin:10px 0 0;line-height:1.5;";
+    q.textContent = item.question;
+    card.appendChild(q);
+
+    // Shown directly, not behind the reveal toggle: there's no real answer being protected from
+    // spoilers here, and this is exactly the "why did this fail" detail that previously required
+    // opening devtools to find.
+    if (item.failedAttempts) {
+      const whyBox = document.createElement('div');
+      whyBox.style.cssText = 'margin-top:14px;padding:14px 16px;background:var(--bg-alt-2);border-radius:10px;';
+
+      const whyLabel = document.createElement('div');
+      whyLabel.style.cssText = "font-family:'Karla',sans-serif;font-size:12px;font-weight:700;color:var(--accent-dark);text-transform:uppercase;letter-spacing:0.04em;";
+      whyLabel.textContent = 'Why this failed';
+      whyBox.appendChild(whyLabel);
+
+      const whyList = document.createElement('ol');
+      whyList.style.cssText = "font-family:'Karla',sans-serif;font-size:13px;line-height:1.6;color:var(--text);margin:8px 0 0;padding-left:18px;";
+      item.failedAttempts.forEach((a, attemptIndex) => {
+        const li = document.createElement('li');
+        li.textContent = `Attempt ${attemptIndex + 1} (${a.label}): ${a.reason}.`;
+        whyList.appendChild(li);
+      });
+      whyBox.appendChild(whyList);
+
+      card.appendChild(whyBox);
+    } else {
+      card.appendChild(createPracticeBox(item));
+    }
+
+    const toggle = document.createElement('button');
+    toggle.style.cssText = "margin-top:14px;background:var(--bg-alt-2);color:var(--accent-dark);font-family:'Karla',sans-serif;font-weight:600;font-size:13px;padding:8px 14px;border-radius:8px;";
+    toggle.textContent = 'Reveal answer & source';
+    card.appendChild(toggle);
+
+    const reveal = document.createElement('div');
+    reveal.style.cssText = 'display:none;margin-top:16px;padding-top:16px;border-top:1px solid var(--card-border);';
+
+    const aLabel = document.createElement('div');
+    aLabel.style.cssText = "font-family:'Karla',sans-serif;font-size:12px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.04em;";
+    aLabel.textContent = 'Reference answer';
+    reveal.appendChild(aLabel);
+
+    const a = document.createElement('p');
+    a.style.cssText = "font-family:'Karla',sans-serif;font-size:14px;line-height:1.6;color:var(--text);margin:6px 0 16px;";
+    a.textContent = item.answer;
+    reveal.appendChild(a);
+
+    const sLabel = document.createElement('div');
+    sLabel.style.cssText = "font-family:'Karla',sans-serif;font-size:12px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.04em;";
+    sLabel.textContent = 'Source passage';
+    reveal.appendChild(sLabel);
+
+    const s = document.createElement('p');
+    s.style.cssText = "font-family:'Karla',sans-serif;font-size:13px;line-height:1.6;color:var(--text-muted);margin:6px 0 0;font-style:italic;";
+    s.textContent = item.source;
+    reveal.appendChild(s);
+
+    card.appendChild(reveal);
+
+    toggle.addEventListener('click', () => {
+      const open = reveal.style.display === 'block';
+      reveal.style.display = open ? 'none' : 'block';
+      toggle.textContent = open ? 'Reveal answer & source' : 'Hide answer & source';
+    });
+
+    els.resultsList.appendChild(card);
+  });
+  els.results.style.display = 'block';
+}
+</script>
+</body>
+</html>

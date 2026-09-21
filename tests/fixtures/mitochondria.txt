@@ -1,0 +1,9 @@
+Cell Biology, Chapter 3: The Mitochondrion
+
+The mitochondrion is a double-membrane-bound organelle found in most eukaryotic cells. Its primary role is to generate adenosine triphosphate, or ATP, which the cell uses as chemical energy. Because of this function, the mitochondrion is often described as the powerhouse of the cell.
+
+Mitochondria have their own circular DNA, separate from the DNA found in the cell nucleus. This genetic material is inherited almost exclusively from the mother in most animals. Scientists believe mitochondria originated billions of years ago when a free-living bacterium was engulfed by a larger cell, a theory known as endosymbiosis.
+
+The number of mitochondria in a cell varies widely depending on the cell's energy needs. Muscle cells and liver cells, which require large amounts of energy, tend to contain thousands of mitochondria. In contrast, red blood cells contain none at all once they mature.
+
+Mitochondrial dysfunction has been linked to a range of diseases, including certain forms of muscular dystrophy, diabetes, and neurodegenerative conditions such as Parkinson's disease. Because mitochondria play such a central role in energy production, even small defects in their function can have widespread effects on the body.
