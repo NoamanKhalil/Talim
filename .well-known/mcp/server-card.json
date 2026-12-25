@@ -1,0 +1,73 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version": "1.0",
+  "protocolVersion": "2025-06-18",
+  "name": "com.trytalim/site",
+  "title": "Talim",
+  "serverInfo": {
+    "name": "com.trytalim/site",
+    "title": "Talim",
+    "version": "0.4.0"
+  },
+  "description": "Read-only facts about Talim, the local-first oral learning prototype at trytalim.com.",
+  "documentationUrl": "https://trytalim.com/llms.txt",
+  "url": "https://trytalim.com/mcp/",
+  "endpoint": "https://trytalim.com/mcp/",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://trytalim.com/mcp/"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://trytalim.com/mcp/"
+    }
+  ],
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "authentication": {
+    "required": false,
+    "schemes": []
+  },
+  "auth": {
+    "type": "none"
+  },
+  "instructions": "Read-only tools for Talim product facts, public pages, prototype details, and contact links already published on trytalim.com.",
+  "tools": [
+    {
+      "name": "get_product",
+      "description": "Return the public Talim product summary from this site.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "list_pages",
+      "description": "List the public pages on trytalim.com.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "get_prototype",
+      "description": "Return facts about the in-browser Talim question-bank prototype.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "get_contact",
+      "description": "Return the public contact links already printed on this site.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  ]
+}

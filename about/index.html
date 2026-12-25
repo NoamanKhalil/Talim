@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Talim</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Talim is a local-first oral learning prototype by Noaman Khalil. Upload a PDF or text file, get questions from those pages, and answer out loud.">
+<link rel="canonical" href="https://trytalim.com/about/">
+<link rel="alternate" type="text/markdown" href="/about/index.md">
+<link rel="describedby" href="/llms.txt">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/pages.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "name": "About Talim",
+  "url": "https://trytalim.com/about/",
+  "description": "Talim is a local-first oral learning prototype by Noaman Khalil.",
+  "isPartOf": { "@type": "WebSite", "name": "Talim", "url": "https://trytalim.com/" }
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/"><span class="mark" aria-hidden="true"><span></span><span></span><span></span></span>Talim</a>
+  <nav class="site-nav">
+    <a href="/">Home</a>
+    <a href="/about/">About</a>
+    <a href="/contact/">Contact</a>
+    <a href="/app.html">Prototype</a>
+  </nav>
+</header>
+<main>
+  <h1>About Talim</h1>
+  <p class="lead">Talim is an oral learning prototype. You upload your own material, Talim writes questions from those pages, and you answer out loud.</p>
+  <h2>What it does</h2>
+  <p>The homepage describes three steps: upload a PDF, let Talim build a question bank from that material, then speak your answer so Talim can check what stuck. The working prototype at <a href="/app.html">/app.html</a> accepts a PDF or TXT file, generates questions in the browser, and lets you read each question aloud before you speak an answer.</p>
+  <h2>How the prototype runs</h2>
+  <p>The prototype is local-first. The file, the embeddings, and the question generation stay in the browser tab. The first run downloads the embedding model, the question-writing model, and, when you use the microphone, a speech recognition model. Those files are cached after that.</p>
+  <h2>Who makes it</h2>
+  <p>Talim is made by <a href="https://noamankhalil.com">Noaman Khalil</a>. The source is public at <a href="https://github.com/NoamanKhalil/Talim">github.com/NoamanKhalil/Talim</a>. The prototype footer currently labels the build as version 0.4.0.</p>
+  <h2>Pricing</h2>
+  <p>Pricing has not been published on this site.</p>
+</main>
+<footer class="site-footer">
+  <div class="footer-links">
+    <a href="/">Home</a>
+    <a href="/contact/">Contact</a>
+    <a href="/privacy/">Privacy</a>
+    <a href="/terms/">Terms</a>
+  </div>
+  <p>&copy; 2026 Talim. All rights reserved.</p>
+</footer>
+<script src="/js/webmcp.js"></script>
+</body>
+</html>

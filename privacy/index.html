@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talim Privacy</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Talim's prototype keeps uploaded files, embeddings, and question generation in the browser. This page lists what the site and prototype actually do with data.">
+<link rel="canonical" href="https://trytalim.com/privacy/">
+<link rel="alternate" type="text/markdown" href="/privacy/index.md">
+<link rel="describedby" href="/llms.txt">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/"><span class="mark" aria-hidden="true"><span></span><span></span><span></span></span>Talim</a>
+  <nav class="site-nav">
+    <a href="/">Home</a>
+    <a href="/about/">About</a>
+    <a href="/contact/">Contact</a>
+    <a href="/app.html">Prototype</a>
+  </nav>
+</header>
+<main>
+  <h1>Privacy</h1>
+  <p class="lead">This page describes what the Talim website and the in-browser prototype actually do. It does not invent a company privacy program that the repository does not contain.</p>
+  <h2>The website</h2>
+  <p>trytalim.com is a static site plus a read-only MCP endpoint that returns public facts already printed on these pages. The contact form opens your email app. It does not post the message to a Talim server.</p>
+  <h2>The prototype</h2>
+  <p>On <a href="/app.html">/app.html</a>, the uploaded PDF or TXT file is read in the browser tab. The page states that the file, the embeddings, and the question generation never leave the machine. The first run downloads models from the jsDelivr CDN: Transformers.js, PDF.js, and the named model files. Those downloads are cached by the browser after that.</p>
+  <h2>Microphone</h2>
+  <p>Spoken practice asks the browser for microphone access. If you decline, you can still reveal the reference answer and source passage. Recorded audio is transcribed in the browser with the Whisper tiny English model.</p>
+  <h2>Accounts and analytics</h2>
+  <p>The repository does not include an account system, a Talim analytics script, or a server that stores uploaded study files.</p>
+  <h2>Questions</h2>
+  <p>Privacy questions can go to <a href="mailto:hi@noamankhalil.com">hi@noamankhalil.com</a> or the <a href="/contact/">contact page</a>.</p>
+</main>
+<footer class="site-footer">
+  <div class="footer-links">
+    <a href="/">Home</a>
+    <a href="/about/">About</a>
+    <a href="/terms/">Terms</a>
+  </div>
+  <p>&copy; 2026 Talim. All rights reserved.</p>
+</footer>
+<script src="/js/webmcp.js"></script>
+</body>
+</html>

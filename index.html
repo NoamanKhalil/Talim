@@ -4,9 +4,84 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Talim — Learn From Your Own Material</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Talim turns a PDF or text file into a question bank from your own material. You answer out loud, in your own words, and the prototype runs locally in the browser.">
+<link rel="canonical" href="https://trytalim.com/">
+<link rel="alternate" type="text/markdown" href="/index.md">
+<link rel="describedby" href="/llms.txt">
+<link rel="describedby" type="application/json" href="/.well-known/mcp/server-card.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://trytalim.com/#organization",
+      "name": "Talim",
+      "url": "https://trytalim.com/",
+      "description": "Talim is a local-first oral learning prototype. You upload your own material, get a question bank from those pages, and answer out loud.",
+      "email": "mailto:hi@noamankhalil.com",
+      "founder": { "@id": "https://trytalim.com/#founder" },
+      "sameAs": [
+        "https://noamankhalil.com",
+        "https://github.com/NoamanKhalil",
+        "https://github.com/NoamanKhalil/Talim"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://trytalim.com/#founder",
+      "name": "Noaman Khalil",
+      "url": "https://noamankhalil.com",
+      "email": "mailto:hi@noamankhalil.com",
+      "sameAs": [
+        "https://noamankhalil.com",
+        "https://github.com/NoamanKhalil"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://trytalim.com/#website",
+      "name": "Talim",
+      "url": "https://trytalim.com/",
+      "description": "Learn from your own material by answering questions out loud.",
+      "publisher": { "@id": "https://trytalim.com/#organization" },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://trytalim.com/#webpage",
+      "url": "https://trytalim.com/",
+      "name": "Talim — Learn From Your Own Material",
+      "description": "Talim turns a PDF or text file into a question bank from your own material. You answer out loud, in your own words, and the prototype runs locally in the browser.",
+      "isPartOf": { "@id": "https://trytalim.com/#website" },
+      "about": { "@id": "https://trytalim.com/#app" },
+      "publisher": { "@id": "https://trytalim.com/#organization" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://trytalim.com/#app",
+      "name": "Talim",
+      "url": "https://trytalim.com/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web browser",
+      "softwareVersion": "0.4.0",
+      "description": "Local-first oral learning prototype. Upload a PDF or TXT file, generate a question bank in the browser, and answer out loud.",
+      "author": { "@id": "https://trytalim.com/#founder" },
+      "publisher": { "@id": "https://trytalim.com/#organization" },
+      "downloadUrl": "https://trytalim.com/app.html",
+      "featureList": [
+        "Question bank generated from an uploaded PDF or TXT file",
+        "Spoken answers checked in the browser",
+        "Local embeddings, question writing, and speech recognition"
+      ]
+    }
+  ]
+}
+</script>
 <style>
   :root {
     --accent: #5C8A6A;
@@ -53,13 +128,16 @@
     </div>
     <span style="font-family:'Sora',sans-serif;font-weight:700;font-size:20px;color:var(--text);">Talim</span>
   </div>
-  <nav style="display:flex;align-items:center;gap:32px;flex-wrap:wrap;">
+  <nav style="display:flex;align-items:center;gap:16px 24px;flex-wrap:wrap;">
     <a href="#features" style="font-family:'Karla',sans-serif;font-weight:600;font-size:15px;color:var(--text);">Features</a>
     <a href="#how-it-works" style="font-family:'Karla',sans-serif;font-weight:600;font-size:15px;color:var(--text);">How it works</a>
+    <a href="/about/" style="font-family:'Karla',sans-serif;font-weight:600;font-size:15px;color:var(--text);">About</a>
+    <a href="/contact/" style="font-family:'Karla',sans-serif;font-weight:600;font-size:15px;color:var(--text);">Contact</a>
   </nav>
-  <button style="background:var(--accent);color:#fff;font-family:'Sora',sans-serif;font-weight:600;font-size:15px;padding:13px 24px;border-radius:10px;">Upload a PDF</button>
+  <a href="/app.html" style="background:var(--accent);color:#fff;font-family:'Sora',sans-serif;font-weight:600;font-size:15px;padding:13px 24px;border-radius:10px;">Upload a PDF</a>
 </header>
 
+<main>
 <!-- HERO -->
 <section style="padding:88px clamp(24px,6vw,64px) 96px;">
   <div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:56px;">
@@ -72,7 +150,7 @@
       <h1 style="font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(36px,5vw,56px);line-height:1.08;color:var(--text);margin:20px 0 0;">Don&rsquo;t just read it. Say it out loud.</h1>
       <p style="font-family:'Karla',sans-serif;font-size:18px;line-height:1.6;color:var(--text-muted);max-width:480px;margin:20px 0 0;">Upload any PDF &mdash; a textbook chapter, your lecture notes, a research paper &mdash; and Talim turns it into a question bank pulled straight from its pages. You speak the answer first, in your own words; Talim listens and tells you what stuck and what didn&rsquo;t.</p>
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:24px;margin-top:32px;">
-        <button style="background:var(--accent);color:#fff;font-family:'Sora',sans-serif;font-weight:600;font-size:16px;padding:14px 28px;border-radius:12px;">Upload your first PDF</button>
+        <a href="/app.html" style="background:var(--accent);color:#fff;font-family:'Sora',sans-serif;font-weight:600;font-size:16px;padding:14px 28px;border-radius:12px;">Upload your first PDF</a>
         <a href="#how-it-works" style="display:inline-flex;align-items:center;gap:6px;font-family:'Sora',sans-serif;font-weight:600;font-size:16px;color:var(--text);">
           See how it works
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
@@ -235,11 +313,12 @@
     <h2 style="font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(28px,4vw,40px);line-height:1.2;color:#FFFFFF;margin:0;">Turn your next chapter into your next question bank.</h2>
     <p style="font-family:'Karla',sans-serif;font-size:18px;line-height:1.6;color:#FFFFFF;opacity:0.85;margin:16px 0 0;">Upload a PDF and get your first set of questions in minutes.</p>
     <div style="margin-top:32px;">
-      <button style="background:#FFFFFF;color:var(--accent-dark);font-family:'Sora',sans-serif;font-weight:600;font-size:16px;padding:14px 28px;border-radius:12px;">Upload your first PDF</button>
+      <a href="/app.html" style="display:inline-block;background:#FFFFFF;color:var(--accent-dark);font-family:'Sora',sans-serif;font-weight:600;font-size:16px;padding:14px 28px;border-radius:12px;">Upload your first PDF</a>
     </div>
-    <p style="font-family:'Karla',sans-serif;font-size:13px;color:#FFFFFF;opacity:0.65;font-style:italic;margin:16px 0 0;">[Add your trial or pricing details here]</p>
+    <p style="font-family:'Karla',sans-serif;font-size:13px;color:#FFFFFF;opacity:0.65;margin:16px 0 0;">Pricing has not been published yet.</p>
   </div>
 </section>
+</main>
 
 <!-- FOOTER -->
 <footer style="padding:64px clamp(24px,6vw,64px) 40px;">
@@ -263,25 +342,35 @@
         <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px;">
           <a href="#features" style="font-family:'Karla',sans-serif;font-size:14px;color:var(--text-muted);">Features</a>
           <a href="#how-it-works" style="font-family:'Karla',sans-serif;font-size:14px;color:var(--text-muted);">How it works</a>
-          <a href="#" style="font-family:'Karla',sans-serif;font-size:14px;color:var(--text-muted);">Pricing</a>
+          <a href="/app.html" style="font-family:'Karla',sans-serif;font-size:14px;color:var(--text-muted);">Prototype</a>
         </div>
       </div>
 
       <div style="flex:0 1 160px;">
         <div style="font-family:'Sora',sans-serif;font-weight:600;font-size:14px;color:var(--text);">Company</div>
         <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px;">
-          <a href="#" style="font-family:'Karla',sans-serif;font-size:14px;color:var(--text-muted);">About</a>
-          <a href="#" style="font-family:'Karla',sans-serif;font-size:14px;color:var(--text-muted);">Contact</a>
+          <a href="/about/" style="font-family:'Karla',sans-serif;font-size:14px;color:var(--text-muted);">About</a>
+          <a href="/contact/" style="font-family:'Karla',sans-serif;font-size:14px;color:var(--text-muted);">Contact</a>
+          <a href="mailto:hi@noamankhalil.com" style="font-family:'Karla',sans-serif;font-size:14px;color:var(--text-muted);">hi@noamankhalil.com</a>
+        </div>
+      </div>
+
+      <div style="flex:0 1 160px;">
+        <div style="font-family:'Sora',sans-serif;font-weight:600;font-size:14px;color:var(--text);">Legal</div>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px;">
+          <a href="/privacy/" style="font-family:'Karla',sans-serif;font-size:14px;color:var(--text-muted);">Privacy</a>
+          <a href="/terms/" style="font-family:'Karla',sans-serif;font-size:14px;color:var(--text-muted);">Terms</a>
         </div>
       </div>
 
     </div>
 
     <div style="border-top:1px solid var(--card-border);margin-top:40px;padding-top:24px;">
-      <p style="font-family:'Karla',sans-serif;font-size:13px;color:var(--text-muted);margin:0;">&copy; 2026 Talim. All rights reserved.</p>
+      <p style="font-family:'Karla',sans-serif;font-size:13px;color:var(--text-muted);margin:0;">&copy; 2026 Talim. All rights reserved. Made by <a href="https://noamankhalil.com">Noaman Khalil</a>.</p>
     </div>
   </div>
 </footer>
 
+<script src="/js/webmcp.js"></script>
 </body>
 </html>
