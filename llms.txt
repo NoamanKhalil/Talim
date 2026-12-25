@@ -1,0 +1,33 @@
+# Talim
+
+> Talim is a local-first oral learning prototype at https://trytalim.com. You upload a PDF or text file, Talim builds a question bank from that material, and you answer out loud. The prototype runs in the browser: the file, embeddings, and question generation stay on the machine. Made by Noaman Khalil.
+
+Contact: https://trytalim.com/contact/
+Maker: https://noamankhalil.com
+Source: https://github.com/NoamanKhalil/Talim
+Prototype version: 0.4.0
+Pricing: not published on this site.
+
+## Pages
+
+- [Home](https://trytalim.com/): What Talim is and how oral retrieval practice works. Markdown: https://trytalim.com/index.md
+- [Prototype](https://trytalim.com/app.html): In-browser question bank from a PDF or TXT file. Markdown: https://trytalim.com/app.md
+- [About](https://trytalim.com/about/): Who makes Talim and what the prototype does. Markdown: https://trytalim.com/about/index.md
+- [Contact](https://trytalim.com/contact/): Public contact links for Talim. Markdown: https://trytalim.com/contact/index.md
+- [Privacy](https://trytalim.com/privacy/): What stays on the device and what the browser downloads. Markdown: https://trytalim.com/privacy/index.md
+- [Terms](https://trytalim.com/terms/): How this prototype site may be used. Markdown: https://trytalim.com/terms/index.md
+
+## Product facts
+
+- Input: PDF or TXT. Scanned or image-only PDF pages are not supported yet.
+- Flow: upload material, generate questions from the pages, read the question aloud, then speak an answer.
+- Runtime: embeddings, question writing, and speech transcription run in the browser with WebAssembly, and WebGPU when an adapter is available.
+- Models named in the prototype: Xenova/all-MiniLM-L6-v2, onnx-community/Qwen2.5-0.5B-Instruct, and Xenova/whisper-tiny.en.
+- First run downloads those models and caches them in the browser.
+
+## Agent resources
+
+- [llms.txt](https://trytalim.com/llms.txt): This summary.
+- [MCP server card](https://trytalim.com/.well-known/mcp/server-card.json): Read-only MCP discovery for this site.
+- [MCP endpoint](https://trytalim.com/mcp/): JSON-RPC tools for public Talim facts.
+- [Sitemap](https://trytalim.com/sitemap.xml): Canonical URLs with lastmod dates.

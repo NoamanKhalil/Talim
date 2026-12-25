@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Talim — Question Bank Prototype</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Talim prototype: turn a PDF or TXT file into a question bank in the browser. Files, embeddings, and question generation stay on your machine.">
+<link rel="canonical" href="https://trytalim.com/app.html">
+<link rel="alternate" type="text/markdown" href="/app.md">
+<link rel="describedby" href="/llms.txt">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -43,7 +48,13 @@
     <span style="font-family:'Sora',sans-serif;font-weight:700;font-size:18px;">Talim</span>
     <span style="font-family:'Karla',sans-serif;font-size:12px;font-weight:700;color:var(--accent);background:var(--bg-alt-2);padding:4px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:0.04em;">Prototype</span>
   </div>
-  <a href="index.html" style="font-family:'Karla',sans-serif;font-weight:600;font-size:14px;">&larr; Back to landing page</a>
+  <nav style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+    <a href="/" style="font-family:'Karla',sans-serif;font-weight:600;font-size:14px;">&larr; Back to landing page</a>
+    <a href="/about/" style="font-family:'Karla',sans-serif;font-weight:600;font-size:14px;">About</a>
+    <a href="/contact/" style="font-family:'Karla',sans-serif;font-weight:600;font-size:14px;">Contact</a>
+    <a href="/privacy/" style="font-family:'Karla',sans-serif;font-weight:600;font-size:14px;">Privacy</a>
+    <a href="/terms/" style="font-family:'Karla',sans-serif;font-weight:600;font-size:14px;">Terms</a>
+  </nav>
 </header>
 
 <main style="max-width:760px;margin:0 auto;padding:56px clamp(24px,6vw,64px) 96px;">
@@ -104,6 +115,7 @@
 <footer style="max-width:760px;margin:0 auto;padding:24px clamp(24px,6vw,64px) 40px;text-align:center;">
   <p style="font-family:'Karla',sans-serif;font-size:13px;color:var(--text-muted);margin:0;">Talim question-bank prototype · v0.4.0</p>
 </footer>
+<script src="/js/webmcp.js"></script>
 
 <script type="module">
 import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3';

@@ -1,4 +1,58 @@
+DirectoryIndex index.html index.php
+
+<IfModule mod_mime.c>
+  AddType text/markdown .md
+  AddCharset UTF-8 .md
+  AddType application/json .json
+  AddType text/plain .txt
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Keep discovery documents readable even if a host later denies dotfiles.
+  RewriteRule ^\.well-known/ - [L]
+
+  # Read-only MCP endpoint named on the server card.
+  # Map /mcp before Apache adds a trailing slash, so POST bodies are kept.
+  RewriteRule ^mcp/?$ /mcp/index.php [L]
+
+  # Homepage Markdown when an agent asks for it.
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteCond %{HTTP_ACCEPT} !text/markdown\s*;\s*q\s*=\s*0 [NC]
+  RewriteCond %{REQUEST_URI} ^/?$
+  RewriteCond %{DOCUMENT_ROOT}/index.md -f
+  RewriteRule ^$ /index.md [L,E=IS_MARKDOWN:1]
+
+  # /app.html -> /app.md
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteCond %{HTTP_ACCEPT} !text/markdown\s*;\s*q\s*=\s*0 [NC]
+  RewriteCond %{DOCUMENT_ROOT}/app.md -f
+  RewriteRule ^app\.html$ /app.md [L,E=IS_MARKDOWN:1]
+
+  # /about/ -> /about/index.md
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteCond %{HTTP_ACCEPT} !text/markdown\s*;\s*q\s*=\s*0 [NC]
+  RewriteCond %{DOCUMENT_ROOT}/$1/index.md -f
+  RewriteRule ^(.+?)/?$ /$1/index.md [L,E=IS_MARKDOWN:1]
+</IfModule>
+
+ErrorDocument 404 /404.html
+
 <IfModule mod_headers.c>
   Header set Cross-Origin-Opener-Policy "same-origin"
   Header set Cross-Origin-Embedder-Policy "require-corp"
+  Header always set Vary "Accept"
+  Header always set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </llms.txt>; rel=\"llms-txt\", </index.md>; rel=\"alternate\"; type=\"text/markdown\", </.well-known/mcp/server-card.json>; rel=\"describedby\"; type=\"application/json\""
+  Header set Content-Type "text/markdown; charset=utf-8" env=IS_MARKDOWN
+
+  <FilesMatch "\.md$">
+    Header set Content-Type "text/markdown; charset=utf-8"
+  </FilesMatch>
+
+  <Files "server-card.json">
+    Header set Content-Type "application/json; charset=utf-8"
+    Header set Access-Control-Allow-Origin "*"
+    Header set Cache-Control "public, max-age=3600"
+  </Files>
 </IfModule>
